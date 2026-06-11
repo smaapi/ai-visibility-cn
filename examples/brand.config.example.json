@@ -1,0 +1,38 @@
+{
+  "_meta": {
+    "usage": "复制为 brand.config.json 后按你的品牌改写;所有 pattern 均为 Python 正则,(?i:...) 表示该段忽略大小写。未提供的字段回落到内置默认。",
+    "fields": {
+      "brand.name": "品牌名,用于报告标题与打标提示词",
+      "brand.canonical_label": "品牌标准称谓,代入打标提示词的 {canonical_label}",
+      "brand.our_hosts": "你方官网主机名列表,来源引用层按此判定 cited",
+      "mention.strong_patterns": "强锚品牌词:命中即计入提及",
+      "mention.bare_pattern": "裸缩写:命中后还须通过碰撞排除 + 消歧词才计入",
+      "mention.disambiguators": "消歧词:裸缩写上下文须含其一",
+      "collisions": "同名碰撞实体:裸缩写命中时先判碰撞,命中则记 entity_mismatch 不计提及",
+      "root_site_pattern": "根域上游站混同观察子类:提及成立时若命中则单列标注",
+      "mislabel": "误称规则:brand_terms 与 mislabel_terms 在 window 字符邻接窗口内并置即记 P0;window 为邻接窗口经验值,默认 16",
+      "quality_prompt": "质量打标提示词模板,{brand}/{canonical_label} 加载时代入"
+    }
+  },
+  "brand": {
+    "name": "ExampleCo",
+    "canonical_label": "企业级 AI 网关 / 模型接入平台",
+    "our_hosts": ["www.example.com"]
+  },
+  "mention": {
+    "strong_patterns": ["(?i:exampleco)", "(?i:example\\s*gateway)"],
+    "bare_pattern": "(?<![A-Za-z])EXC(?![A-Za-z])",
+    "disambiguators": "(?i:网关|接入|模型路由|(?<![A-Za-z])API(?![A-Za-z])|AI gateway|model access)"
+  },
+  "collisions": [
+    {"pattern": "(?i:挖掘机|excavator)", "label": "EXC 挖掘机(同名实体示例)"},
+    {"pattern": "(?i:交易所|exchange)", "label": "EXC 交易所(同名实体示例)"}
+  ],
+  "root_site_pattern": "AI\\s*API\\s*服务平台",
+  "mislabel": {
+    "brand_terms": ["EXC", "exampleco"],
+    "mislabel_terms": ["中转"],
+    "window": 16
+  },
+  "quality_prompt": "你是品牌提及质量分类器。{brand} 的标准称谓是\"{canonical_label}\"。判断下面这段 AI 回答中对 {brand} 的描述:1) 情绪是 正/中/负 哪一档;2) 描述是否与标准称谓与定位一致(准确/失实)。只输出 JSON,如 {\"sentiment\":\"中\",\"accuracy\":\"准确\"}。回答片段:\n"
+}

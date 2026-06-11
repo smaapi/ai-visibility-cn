@@ -1,0 +1,44 @@
+{
+  "_meta": {
+    "usage": "复制为 engines.json 后填写;密钥走环境变量。测量通道必须是官方直连端点——任何会注入系统提示/品牌人设的代理都会把测量变成回声(见 README 方法论边界)"
+  },
+  "api_engines": [
+    {
+      "name": "deepseek-direct",
+      "kind": "openai-compatible",
+      "base_url": "https://api.deepseek.com",
+      "model": "deepseek-chat",
+      "api_key_env": "DEEPSEEK_API_KEY",
+      "modes": {
+        "model": {}
+      }
+    },
+    {
+      "name": "perplexity",
+      "kind": "openai-compatible",
+      "base_url": "https://api.perplexity.ai",
+      "model": "sonar",
+      "api_key_env": "PERPLEXITY_API_KEY",
+      "modes": {
+        "web": {}
+      }
+    },
+    {
+      "name": "kimi-direct",
+      "kind": "openai-compatible",
+      "base_url": "https://api.moonshot.cn/v1",
+      "model": "moonshot-v1-8k",
+      "api_key_env": "MOONSHOT_API_KEY",
+      "modes": {
+        "model": {}
+      }
+    }
+  ],
+  "manual_engines": [
+    "ChatGPT Search",
+    "豆包",
+    "元宝",
+    "夸克",
+    "秘塔"
+  ]
+}
